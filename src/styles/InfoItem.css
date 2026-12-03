@@ -7,7 +7,7 @@
 .info-item__icon {
     flex-shrink: 0;
     margin-top: 2px;
-    color: #00338d;
+    color: var(--color-primary);
 }
 
 .info-item__content {
@@ -22,11 +22,11 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #5b6475;
+    color: var(--color-text-muted);
 }
 
 .info-item__value {
     font-size: 0.95rem;
-    color: #111827;
+    color: var(--color-text);
     overflow-wrap: anywhere;
 }
