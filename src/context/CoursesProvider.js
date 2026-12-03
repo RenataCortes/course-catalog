@@ -2,16 +2,21 @@ import { useEffect, useState } from "react";
 import { CoursesContext } from "./CoursesContext";
 import { loadCourses, saveCourse } from "../utils/storage";
 
+// Ruta del archivo JSON que contiene los cursos iniciales
 const INITIAL_COURSES = '/courses.json';
 
+// Manejo de los estados de los cursos
 export function CoursesProvider({ children }) {
     const [courses, setCourses] = useState([]);
-    const [loading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
 
+    // Carga los cursos iniciales
     useEffect(() => {
         let ignore = false;
 
         async function loadInitialCourses() {
+            // En caso de que ya existan cursos guardados, tienen prioridad sobre los cursos iniciales
+
             const savedCourses = loadCourses();
 
             if (savedCourses !== null) {
@@ -20,6 +25,7 @@ export function CoursesProvider({ children }) {
                 return;
             }
 
+            // En caso de no haber cursos guardados, se cargan los cursos desde el JSON
             try {
                 const response = await fetch(INITIAL_COURSES);
 
@@ -48,6 +54,7 @@ export function CoursesProvider({ children }) {
         };
     }, []);
 
+    // Guarda los cursos en el localStorage cada vez que cambian
     useEffect(() => {
         if (isLoading) {
             return;
@@ -56,6 +63,7 @@ export function CoursesProvider({ children }) {
         saveCourses(courses);
     }, [courses, isLoading]);
 
+    // Funciones para agregar, actualizar y eliminar cursos
     function addCourse(newCourse) {
         const courseWithId = {
             ...newCourse,
@@ -79,6 +87,7 @@ export function CoursesProvider({ children }) {
         );
     }
 
+    // Contexto que se comparte con los componentes de la aplicación
     const value = { courses, isLoading, addCourse, updateCourse, deleteCourse };
 
     return <CoursesContext value={value}>
