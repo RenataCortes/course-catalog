@@ -1,5 +1,6 @@
 import { useCourses } from './hooks/useCourses';
 import { formatIsoDate } from './utils/formatDate';
+import { LevelBadge } from './components/courses/LevelBadge';
 
 export default function App() {
   const { courses, isLoading } = useCourses();
@@ -16,7 +17,8 @@ export default function App() {
         {courses.map((course) => (
           <li key={course.id}>
             <strong>{course.title}</strong> · {course.teacher} ·{' '}
-            {course.level || 'Sin nivel'} · {formatIsoDate(course.start_date)}
+            <LevelBadge level={course.level} /> ·{' '}
+            {formatIsoDate(course.start_date)}
           </li>
         ))}
       </ul>
