@@ -1,8 +1,8 @@
 import { useCourses } from './hooks/useCourses';
-import { formatIsoDate } from './utils/dateUtils';
+import { formatIsoDate } from './utils/formatDate';
 
 export default function App() {
-  const [courses, isLoading] = useCourses();
+  const { courses, isLoading } = useCourses();
 
   if (isLoading) {
     return <div>Loading...</div>;
