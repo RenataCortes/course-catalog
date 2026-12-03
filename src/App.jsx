@@ -1,12 +1,15 @@
 import { Button } from '@progress/kendo-react-buttons';
 import { Plus } from 'lucide-react';
-
 import { useCourses } from './hooks/useCourses';
-import { Header } from './components/layout/Header';
+import { MainLayout } from './components/layout/MainLayout';
+import { PageHeader } from './components/shared/PageHeader';
 import { CourseList } from './components/courses/CourseList';
 
 export default function App() {
   const { courses, isLoading } = useCourses();
+
+  const courseCountText =
+    courses.length === 1 ? '1 curso disponible' : `${courses.length} cursos disponibles`;
 
   function handleCreate() {
     console.log('Crear curso');
@@ -20,30 +23,29 @@ export default function App() {
     console.log('Eliminar:', course);
   }
 
-  if (isLoading) {
-    return <p>Cargando cursos...</p>;
-  }
-
   return (
-    <>
-      <Header
-        actions={
-          <Button themeColor="primary" size="large" onClick={handleCreate}>
-            <Plus size={18} aria-hidden="true" />
-            Crear curso
-          </Button>
-        }
+    <MainLayout
+      headerActions={
+        <Button themeColor="primary" size="large" onClick={handleCreate}>
+          <Plus size={18} aria-hidden="true" />
+          Crear curso
+        </Button>
+      }
+    >
+      <PageHeader
+        title="Cursos"
+        subtitle={isLoading ? 'Cargando...' : courseCountText}
       />
 
-      <main className="container" style={{ paddingTop: 32 }}>
-        <h1>Cursos</h1>
-
+      {isLoading ? (
+        <p>Cargando cursos...</p>
+      ) : (
         <CourseList
           courses={courses}
           onEdit={handleEdit}
           onDelete={handleDelete}
         />
-      </main>
-    </>
+      )}
+    </MainLayout>
   );
 }
