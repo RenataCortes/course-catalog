@@ -5,29 +5,41 @@ import { DropDownList } from '@progress/kendo-react-dropdowns';
 import { DatePicker } from '@progress/kendo-react-dateinputs';
 import { Button } from '@progress/kendo-react-buttons';
 import { Save, X } from 'lucide-react';
-
 import { FormField } from '../shared/FormField';
 import { COURSE_LEVELS } from '../../utils/courseLevels';
 import { isoToDate, dateToIso } from '../../utils/formatDate';
-import { EMPTY_COURSE_FORM, TITLE_MAX_LENGTH, TEACHER_MAX_LENGTH } from '../../utils/courseValidation';
+import { EMPTY_COURSE_FORM, TITLE_MAX_LENGTH, TEACHER_MAX_LENGTH, validateCourse, hasErrors } from '../../utils/courseValidation';
 import '../../styles/CourseFormDialog.css';
 
 const NO_LEVEL = 'Sin nivel';
 
-// Modal para crear o editar un curso
 export function CourseFormDialog({ course, onSave, onCancel }) {
     const isEditing = Boolean(course);
 
-    // Valores vacíos para un curso nuevo
+    // Valores vacíos del formulario
     const [values, setValues] = useState({ ...EMPTY_COURSE_FORM, ...course });
+    const [showErrors, setShowErrors] = useState(false);
 
-    // Al editar cambia un solo campo y conserva los demás
+    const errors = validateCourse(values);
+    const visibleErrors = showErrors ? errors : {};
+
+    // Cambia un solo campo y conserva los demás
     function updateField(field, value) {
         setValues({ ...values, [field]: value });
     }
 
     function handleSave() {
-        onSave(values);
+        if (hasErrors(errors)) {
+            setShowErrors(true); // muestra los errores y NO guarda
+            return;
+        }
+
+        onSave({
+            ...values,
+            title: values.title.trim(),
+            teacher: values.teacher.trim(),
+            description: values.description.trim(),
+        });
     }
 
     return (
@@ -42,12 +54,14 @@ export function CourseFormDialog({ course, onSave, onCancel }) {
                     htmlFor="course-title"
                     required
                     hint={`${values.title.length}/${TITLE_MAX_LENGTH}`}
+                    error={visibleErrors.title}
                 >
                     <TextBox
                         id="course-title"
                         value={values.title}
                         maxLength={TITLE_MAX_LENGTH}
                         placeholder="Ej. Introducción a React"
+                        valid={!visibleErrors.title}
                         onChange={(event) => updateField('title', event.value)}
                     />
                 </FormField>
@@ -57,12 +71,14 @@ export function CourseFormDialog({ course, onSave, onCancel }) {
                     htmlFor="course-teacher"
                     required
                     hint={`${values.teacher.length}/${TEACHER_MAX_LENGTH}`}
+                    error={visibleErrors.teacher}
                 >
                     <TextBox
                         id="course-teacher"
                         value={values.teacher}
                         maxLength={TEACHER_MAX_LENGTH}
                         placeholder="Ej. Ana Pérez"
+                        valid={!visibleErrors.teacher}
                         onChange={(event) => updateField('teacher', event.value)}
                     />
                 </FormField>
@@ -78,24 +94,35 @@ export function CourseFormDialog({ course, onSave, onCancel }) {
                 </FormField>
 
                 <div className="course-form__row">
-                    <FormField label="Nivel" htmlFor="course-level">
+                    <FormField
+                        label="Nivel"
+                        htmlFor="course-level"
+                        error={visibleErrors.level}
+                    >
                         <DropDownList
                             id="course-level"
                             data={COURSE_LEVELS}
                             defaultItem={NO_LEVEL}
                             value={values.level || NO_LEVEL}
+                            valid={!visibleErrors.level}
                             onChange={(event) =>
                                 updateField('level', event.value === NO_LEVEL ? '' : event.value)
                             }
                         />
                     </FormField>
 
-                    <FormField label="Fecha de inicio" htmlFor="course-start-date" required>
+                    <FormField
+                        label="Fecha de inicio"
+                        htmlFor="course-start-date"
+                        required
+                        error={visibleErrors.start_date}
+                    >
                         <DatePicker
                             id="course-start-date"
                             value={isoToDate(values.start_date)}
                             format="dd/MM/yyyy"
                             formatPlaceholder={{ day: 'dd', month: 'mm', year: 'aaaa' }}
+                            valid={!visibleErrors.start_date}
                             onChange={(event) => updateField('start_date', dateToIso(event.value))}
                         />
                     </FormField>
