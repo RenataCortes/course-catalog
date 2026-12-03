@@ -1,13 +1,40 @@
 :root {
+    /* Colores de la marca */
+    --color-primary: #00338d;
+    --color-brand-blue: #1a56db;
+    --color-brand-green: #4cc51f;
+    --color-brand-red: #d52b1e;
+    --color-brand-yellow: #f5d300;
+
+    /* Colores neutros */
+    --color-text: #111827;
+    --color-text-muted: #5b6475;
+    --color-border: #e3e6ee;
+    --color-background: #f4f5f9;
+    --color-surface: #ffffff;
+
+    /* Colores de los niveles */
+    --color-beginner-bg: #e8f8e1;
+    --color-beginner-text: #2f7d12;
+    --color-intermediate-bg: #fdf6cc;
+    --color-intermediate-text: #8a6d00;
+    --color-advanced-bg: #fde8e6;
+    --color-advanced-text: #b32318;
+    --color-no-level-bg: #eef0f4;
+    --color-no-level-text: #5b6475;
+
+    /* Fuente*/
     --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    /* Kendo puede usar Inter en sus componentes */
     --kendo-font-family: var(--font-family);
+    --kendo-color-primary: var(--color-primary);
+    --kendo-color-error: var(--color-brand-red);
 }
 
 body {
     margin: 0;
     font-family: var(--font-family);
-    color: #111827;
+    color: var(--color-text);
+    background-color: var(--color-background);
     -webkit-font-smoothing: antialiased;
 }
