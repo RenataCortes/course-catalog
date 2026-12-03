@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CoursesContext } from "./CoursesContext";
-import { loadCourses, saveCourse } from "../utils/storage";
+import { loadCourses, saveCourses } from "../utils/storage";
 
 // Ruta del archivo JSON que contiene los cursos iniciales
 const INITIAL_COURSES = '/courses.json';
