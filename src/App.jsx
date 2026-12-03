@@ -1,26 +1,118 @@
+import { useState } from 'react';
 import { Button } from '@progress/kendo-react-buttons';
-import { Plus } from 'lucide-react';
+import { Plus, SearchX, BookOpen, X } from 'lucide-react';
 import { useCourses } from './hooks/useCourses';
 import { MainLayout } from './components/layout/MainLayout';
 import { PageHeader } from './components/shared/PageHeader';
+import { EmptyState } from './components/shared/EmptyState';
+import { CourseFilters } from './components/courses/CourseFilters';
 import { CourseList } from './components/courses/CourseList';
+import { CourseFormDialog } from './components/courses/CourseFormDialog';
+import { EMPTY_FILTERS, filterCourses, hasActiveFilters } from './utils/courseFilters';
 
 export default function App() {
-  const { courses, isLoading } = useCourses();
+  const { courses, isLoading, addCourse, updateCourse } = useCourses();
 
-  const courseCountText =
-    courses.length === 1 ? '1 curso disponible' : `${courses.length} cursos disponibles`;
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingCourse, setEditingCourse] = useState(null);
 
+  // Valores filtrados y si hay filtros activos
+  const filteredCourses = filterCourses(courses, filters);
+  const isFiltering = hasActiveFilters(filters);
+
+  function getSubtitle() {
+    if (isLoading) {
+      return 'Cargando...';
+    }
+
+    if (isFiltering) {
+      return `Mostrando ${filteredCourses.length} de ${courses.length} cursos`;
+    }
+
+    return courses.length === 1 ? '1 curso disponible' : `${courses.length} cursos disponibles`;
+  }
+
+  // Filtros
+  function handleClearFilters() {
+    setFilters(EMPTY_FILTERS);
+  }
+
+  // Formulario de curso
   function handleCreate() {
-    console.log('Crear curso');
+    setEditingCourse(null);
+    setIsFormOpen(true);
   }
 
   function handleEdit(course) {
-    console.log('Editar:', course);
+    setEditingCourse(course);
+    setIsFormOpen(true);
+  }
+
+  function handleCloseForm() {
+    setIsFormOpen(false);
+    setEditingCourse(null);
+  }
+
+  function handleSaveCourse(values) {
+    if (editingCourse) {
+      updateCourse(editingCourse.id, values);
+    } else {
+      addCourse(values);
+    }
+
+    handleCloseForm();
   }
 
   function handleDelete(course) {
     console.log('Eliminar:', course);
+  }
+
+  // Muestra el contenido principal según el estado de la aplicación
+  function renderContent() {
+    if (isLoading) {
+      return <p>Cargando cursos...</p>;
+    }
+
+    if (courses.length === 0) {
+      return (
+        <EmptyState
+          icon={BookOpen}
+          title="Aún no hay cursos"
+          description="Crea tu primer curso para empezar a armar el catálogo."
+          action={
+            <Button themeColor="primary" onClick={handleCreate}>
+              <Plus size={16} aria-hidden="true" />
+              Crear curso
+            </Button>
+          }
+        />
+      );
+    }
+
+    if (filteredCourses.length === 0) {
+      return (
+        <EmptyState
+          icon={SearchX}
+          title="No se encontraron cursos"
+          description="Prueba con otros filtros o límpialos para ver todos los cursos."
+          action={
+            <Button onClick={handleClearFilters}>
+              <X size={16} aria-hidden="true" />
+              Limpiar filtros
+            </Button>
+          }
+        />
+      );
+    }
+
+    return (
+      <CourseList
+        courses={filteredCourses}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
+    );
   }
 
   return (
@@ -32,18 +124,22 @@ export default function App() {
         </Button>
       }
     >
-      <PageHeader
-        title="Cursos"
-        subtitle={isLoading ? 'Cargando...' : courseCountText}
+      <PageHeader title="Cursos" subtitle={getSubtitle()} />
+
+      <CourseFilters
+        filters={filters}
+        onChange={setFilters}
+        onClear={handleClearFilters}
+        hasFilters={isFiltering}
       />
 
-      {isLoading ? (
-        <p>Cargando cursos...</p>
-      ) : (
-        <CourseList
-          courses={courses}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
+      {renderContent()}
+
+      {isFormOpen && (
+        <CourseFormDialog
+          course={editingCourse}
+          onSave={handleSaveCourse}
+          onCancel={handleCloseForm}
         />
       )}
     </MainLayout>
