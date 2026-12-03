@@ -1,27 +1,49 @@
+import { Button } from '@progress/kendo-react-buttons';
+import { Plus } from 'lucide-react';
+
 import { useCourses } from './hooks/useCourses';
-import { formatIsoDate } from './utils/formatDate';
-import { LevelBadge } from './components/courses/LevelBadge';
+import { Header } from './components/layout/Header';
+import { CourseList } from './components/courses/CourseList';
 
 export default function App() {
   const { courses, isLoading } = useCourses();
 
+  function handleCreate() {
+    console.log('Crear curso');
+  }
+
+  function handleEdit(course) {
+    console.log('Editar:', course);
+  }
+
+  function handleDelete(course) {
+    console.log('Eliminar:', course);
+  }
+
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <p>Cargando cursos...</p>;
   }
 
   return (
-    <main>
-      <h1>Lista de cursos</h1>
+    <>
+      <Header
+        actions={
+          <Button themeColor="primary" size="large" onClick={handleCreate}>
+            <Plus size={18} aria-hidden="true" />
+            Crear curso
+          </Button>
+        }
+      />
 
-      <ul>
-        {courses.map((course) => (
-          <li key={course.id}>
-            <strong>{course.title}</strong> · {course.teacher} ·{' '}
-            <LevelBadge level={course.level} /> ·{' '}
-            {formatIsoDate(course.start_date)}
-          </li>
-        ))}
-      </ul>
-    </main>
+      <main className="container" style={{ paddingTop: 32 }}>
+        <h1>Cursos</h1>
+
+        <CourseList
+          courses={courses}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
+      </main>
+    </>
   );
 }
