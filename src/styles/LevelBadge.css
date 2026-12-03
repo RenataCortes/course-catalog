@@ -1,0 +1,30 @@
+/* Etiqueta de los niveles */
+.level-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Colores de los niveles */
+.level-badge--beginner {
+    background-color: #e8f8e1;
+    color: #2f7d12;
+}
+
+.level-badge--intermediate {
+    background-color: #fdf6cc;
+    color: #8a6d00;
+}
+
+.level-badge--advanced {
+    background-color: #fde8e6;
+    color: #b32318;
+}
+
+.level-badge--none {
+    background-color: #eef0f4;
+    color: #5b6475;
+}

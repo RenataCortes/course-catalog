@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "title": "Introducción a React",
+        "description": "Fundamento de componentes, props y estados.",
+        "teacher": "Juan Pérez",
+        "level": "Principiante",
+        "start_date": "2024-01-15"
+    },
+    {
+        "id": 2,
+        "title": "Avanzando con React",
+        "description": "Hooks, Context API y optimización de rendimiento.",
+        "teacher": "María López",
+        "level": "Intermedio",
+        "start_date": "2024-02-01"
+    },
+    {
+        "id": 3,
+        "title": "Nómina y cumplimiento fiscal",
+        "description": "Gestión de nóminas y cumplimiento con las normativas fiscales.",
+        "level": "Avanzado",
+        "teacher": "Carlos García",
+        "start_date": "2024-03-10"
+    }
+]
