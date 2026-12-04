@@ -5,17 +5,19 @@ import { useCourses } from './hooks/useCourses';
 import { MainLayout } from './components/layout/MainLayout';
 import { PageHeader } from './components/shared/PageHeader';
 import { EmptyState } from './components/shared/EmptyState';
+import { ConfirmDialog } from './components/shared/ConfirmDialog';
 import { CourseFilters } from './components/courses/CourseFilters';
 import { CourseList } from './components/courses/CourseList';
 import { CourseFormDialog } from './components/courses/CourseFormDialog';
 import { EMPTY_FILTERS, filterCourses, hasActiveFilters } from './utils/courseFilters';
 
 export default function App() {
-  const { courses, isLoading, addCourse, updateCourse } = useCourses();
+  const { courses, isLoading, addCourse, updateCourse, deleteCourse } = useCourses();
 
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingCourse, setEditingCourse] = useState(null);
+  const [courseToDelete, setCourseToDelete] = useState(null);
 
   // Valores filtrados y si hay filtros activos
   const filteredCourses = filterCourses(courses, filters);
@@ -65,7 +67,16 @@ export default function App() {
   }
 
   function handleDelete(course) {
-    console.log('Eliminar:', course);
+    setCourseToDelete(course);
+  }
+
+  function handleCancelDelete() {
+    setCourseToDelete(null);
+  }
+
+  function handleConfirmDelete() {
+    deleteCourse(courseToDelete.id);
+    setCourseToDelete(null);
   }
 
   // Muestra el contenido principal según el estado de la aplicación
@@ -140,6 +151,24 @@ export default function App() {
           course={editingCourse}
           onSave={handleSaveCourse}
           onCancel={handleCloseForm}
+        />
+      )}
+
+      {courseToDelete && (
+        <ConfirmDialog
+          title="Eliminar curso"
+          message={
+            <>
+              <p>
+                ¿Seguro que quieres eliminar el curso{' '}
+                <strong>"{courseToDelete.title}"</strong>?
+              </p>
+              <p>Esta acción no se puede deshacer.</p>
+            </>
+          }
+          confirmText="Eliminar"
+          onConfirm={handleConfirmDelete}
+          onCancel={handleCancelDelete}
         />
       )}
     </MainLayout>

@@ -1,0 +1,32 @@
+.confirm-dialog {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.confirm-dialog__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--color-brand-red);
+    background-color: var(--color-advanced-bg);
+}
+
+.confirm-dialog__message {
+    padding-top: 2px;
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+.confirm-dialog__message p {
+    margin: 0 0 8px;
+}
+
+.confirm-dialog__message p:last-child {
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+}
