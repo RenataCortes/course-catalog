@@ -77,7 +77,7 @@ export function CoursesProvider({ children }) {
     function addCourse(newCourse) {
         const courseWithId = {
             ...newCourse,
-            id: Date.now(),
+            id: crypto.randomUUID(),
         };
 
         setCourses((currentCourses) => [courseWithId, ...currentCourses]);
