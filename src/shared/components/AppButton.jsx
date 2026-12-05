@@ -1,12 +1,8 @@
 import { Button } from '@progress/kendo-react-buttons';
 import './AppButton.css';
 
-// Tamaño del ícono según el tamaño del botón
-const ICON_SIZES = { md: 16, sm: 15 };
-
 export function AppButton({
     variant = 'secondary',
-    size = 'md',
     icon: Icon,
     fullWidth = false,
     className = '',
@@ -16,7 +12,6 @@ export function AppButton({
     const classNames = [
         'app-button',
         `app-button--${variant}`,
-        `app-button--${size}`,
         fullWidth ? 'app-button--full' : '',
         className,
     ]
@@ -32,7 +27,7 @@ export function AppButton({
             size={null}
             rounded={null}
         >
-            {Icon && <Icon size={ICON_SIZES[size]} aria-hidden="true" />}
+            {Icon && <Icon size={16} aria-hidden="true" />}
             {children}
         </Button>
     );

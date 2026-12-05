@@ -9,10 +9,6 @@
     font-size: 14px;
 }
 
-.search-box .k-input-inner::placeholder {
-    color: var(--color-text-placeholder);
-}
-
 .search-box .k-input-prefix,
 .search-box .k-input-suffix {
     color: var(--color-text-placeholder);
@@ -33,7 +29,7 @@
     align-items: center;
     justify-content: center;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--color-text-muted);
     cursor: pointer;

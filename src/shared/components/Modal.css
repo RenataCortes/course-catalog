@@ -84,3 +84,12 @@
         padding: 18px 20px 20px;
     }
 }
+
+/* Animación al abrir */
+.app-modal .k-overlay {
+    animation: fade-in var(--duration-normal) ease-out;
+}
+
+.app-modal .k-dialog {
+    animation: pop-in var(--duration-normal) var(--ease-out);
+}

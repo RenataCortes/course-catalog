@@ -9,14 +9,13 @@ const VARIANTS = {
 
 function show(variant, message) {
     const { icon: Icon, color } = VARIANTS[variant];
-    const text = color === 'danger' ? 'var(--color-danger)' : `var(--color-${color}-text)`;
 
     toast(message, {
         icon: <Icon size={18} aria-hidden="true" />,
         style: {
             background: `var(--color-${color}-bg)`,
             border: `1px solid var(--color-${color}-border)`,
-            color: text,
+            color: `var(--color-${color}-text)`,
         },
     });
 }

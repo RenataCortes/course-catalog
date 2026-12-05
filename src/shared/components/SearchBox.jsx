@@ -2,12 +2,10 @@ import { TextBox, InputPrefix, InputSuffix } from '@progress/kendo-react-inputs'
 import { Search, X } from 'lucide-react';
 import './SearchBox.css';
 
-export function SearchBox({ value, onChange, placeholder = 'Buscar...', label = 'Buscar', className = '' }) {
-    const classNames = ['search-box', className].filter(Boolean).join(' ');
-
+export function SearchBox({ value, onChange, placeholder = 'Buscar...', label = 'Buscar' }) {
     return (
         <TextBox
-            className={classNames}
+            className="search-box"
             value={value}
             placeholder={placeholder}
             aria-label={label}

@@ -14,7 +14,7 @@ export function loadCourses() {
     try {
         return JSON.parse(savedCourses);
     } catch (error) {
-        console.warn('No se pudieron leer los cursos guardados'), error;
+        console.warn('No se pudieron leer los cursos guardados', error);
         return null;
     }
 }

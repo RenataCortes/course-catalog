@@ -39,6 +39,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-hover);
+    animation: slide-down var(--duration-fast) var(--ease-out);
 }
 
 .action-menu__item {
