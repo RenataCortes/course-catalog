@@ -76,8 +76,8 @@ export function CoursesProvider({ children }) {
     // Funciones para agregar, actualizar y eliminar cursos
     function addCourse(newCourse) {
         const courseWithId = {
-            ...newCourse,
             id: crypto.randomUUID(),
+            ...newCourse
         };
 
         setCourses((currentCourses) => [courseWithId, ...currentCourses]);
