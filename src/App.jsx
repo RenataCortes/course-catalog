@@ -30,8 +30,7 @@ export default function App() {
   const [courseToDelete, setCourseToDelete] = useState(null);
   const [viewingCourse, setViewingCourse] = useState(null);
 
-  // Valores filtrados y si hay filtros activos
-  const filteredCourses = filterCourses(courses, filters);
+  const filteredCourses = filterCourses(courses, filters).toReversed();
   const isFiltering = hasActiveFilters(filters);
 
   function getSubtitle() {

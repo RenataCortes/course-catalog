@@ -80,7 +80,7 @@ export function CoursesProvider({ children }) {
             ...newCourse
         };
 
-        setCourses((currentCourses) => [courseWithId, ...currentCourses]);
+        setCourses((currentCourses) => [...currentCourses, courseWithId]);
     }
 
     function updateCourse(id, updateData) {
