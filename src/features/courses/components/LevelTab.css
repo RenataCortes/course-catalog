@@ -1,0 +1,32 @@
+.level-tab {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 7px 16px 6px;
+  border-radius: var(--radius-tab);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Colores por nivel */
+.level-tab--beginner {
+  background-color: var(--color-beginner-bg);
+  color: var(--color-beginner-text);
+}
+
+.level-tab--intermediate {
+  background-color: var(--color-intermediate-bg);
+  color: var(--color-intermediate-text);
+}
+
+.level-tab--advanced {
+  background-color: var(--color-advanced-bg);
+  color: var(--color-advanced-text);
+}
+
+.level-tab--none {
+  background-color: var(--color-no-level-bg);
+  color: var(--color-no-level-text);
+}

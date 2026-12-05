@@ -1,0 +1,52 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-primary);
+}
+
+.header__content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 64px;
+}
+
+.header__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.header__name {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-surface);
+}
+
+.header__center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Siempre pegado a la derecha */
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* Franja de 4 colores, uno por cada color de la paleta */
+.header__stripe {
+    height: 3px;
+    background: linear-gradient(to right,
+            var(--color-teal) 0% 25%,
+            var(--color-gold) 25% 50%,
+            var(--color-wine) 50% 75%,
+            var(--color-slate) 75% 100%);
+}

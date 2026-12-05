@@ -1,0 +1,95 @@
+.app-modal .k-overlay {
+    background-color: var(--color-overlay);
+    opacity: 1;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* La caja del modal */
+.app-modal .k-dialog {
+    border: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+}
+
+/* Encabezado */
+.app-modal .k-window-titlebar {
+    margin: 0 28px;
+    padding: 22px 0 16px;
+    border-bottom: 1px solid var(--color-border);
+    background-color: transparent;
+}
+
+.app-modal .k-window-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.app-modal .k-window-titlebar-action {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+}
+
+.app-modal .k-window-titlebar-action:hover {
+    background-color: var(--color-hover);
+}
+
+/* Contenido */
+.app-modal .k-window-content {
+    padding: 20px 28px 0;
+    overflow-y: auto;
+}
+
+.app-modal .k-window-content:first-child {
+    padding-top: 30px;
+}
+
+.app-modal .k-window-content:last-child {
+    padding-bottom: 28px;
+}
+
+.app-modal .k-dialog-actions {
+    margin: 0;
+    padding: 24px 28px 26px;
+    border: 0;
+    gap: 10px;
+}
+
+@media (max-width: 480px) {
+    .app-modal .k-window-titlebar {
+        margin: 0 20px;
+        padding: 18px 0 14px;
+    }
+
+    .app-modal .k-window-content {
+        padding: 16px 20px 0;
+    }
+
+    .app-modal .k-window-content:first-child {
+        padding-top: 24px;
+    }
+
+    .app-modal .k-window-content:last-child {
+        padding-bottom: 20px;
+    }
+
+    .app-modal .k-dialog-actions {
+        padding: 18px 20px 20px;
+    }
+}
+
+/* Animación al abrir */
+.app-modal .k-overlay {
+    animation: fade-in var(--duration-normal) ease-out;
+}
+
+.app-modal .k-dialog {
+    animation: pop-in var(--duration-normal) var(--ease-out);
+}

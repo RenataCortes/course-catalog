@@ -1,0 +1,112 @@
+.course-filters {
+    position: relative;
+}
+
+.course-filters__trigger--open.app-button {
+    border: 1.5px solid var(--color-primary);
+    background-color: var(--color-chip);
+}
+
+/* Cantidad de filtros activos */
+.course-filters__count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-size: 12px;
+}
+
+/* Panel flotante */
+.course-filters__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    width: 300px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hover);
+    animation: slide-down var(--duration-fast) var(--ease-out);
+}
+
+.course-filters__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.course-filters__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.course-filters__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.course-filters__options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.course-filters__option {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.course-filters__option:hover {
+    background-color: var(--color-hover);
+}
+
+.course-filters__option:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+}
+
+/* Opción elegida */
+.course-filters__option[aria-checked='true'] {
+    border: 1.5px solid var(--color-primary);
+    background-color: var(--color-chip);
+    font-weight: 600;
+}
+
+/* Selector de fecha */
+.course-filters .k-input,
+.course-filters .k-picker {
+    height: 38px;
+}
+
+@media (max-width: 480px) {
+    .course-filters__panel {
+        right: auto;
+        left: 0;
+        width: min(300px, calc(100vw - 48px));
+    }
+}
+
+.course-filters>.app-button {
+    width: 100%;
+}

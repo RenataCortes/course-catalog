@@ -1,0 +1,166 @@
+:root {
+    /* Colores generales */
+    --color-primary: #1f2b4d;
+    --color-primary-hover: #2a3a66;
+
+    /* Colores de la paleta */
+    --color-teal: #3d6b69;
+    --color-gold: #cfa843;
+    --color-wine: #7a2532;
+    --color-slate: #6b7280;
+
+    /* Colores neutros */
+    --color-text: #1a1f2e;
+    --color-text-muted: #5b6475;
+    --color-text-placeholder: #8a93a6;
+    --color-border: #e3e6ec;
+    --color-border-strong: #d5d9e2;
+    --color-background: #f5f6f9;
+    --color-surface: #ffffff;
+    --color-chip: #eef0f4;
+    --color-hover: #f3f4f7;
+
+    /* Colores de estado */
+    --color-danger: #9b2335;
+    --color-danger-border: #ecc8ce;
+    --color-danger-bg: #fdf7f8;
+    --color-danger-soft: #f7e9eb;
+    --color-danger-text: var(--color-danger);
+
+    --color-success-bg: #e8f1f0;
+    --color-success-border: #b9d3d1;
+    --color-success-text: #2f5654;
+
+    --color-info-bg: #e9ecf3;
+    --color-info-border: #c5cbdb;
+    --color-info-text: #1f2b4d;
+
+    /* Colores de los niveles */
+    --color-beginner-bg: var(--color-teal);
+    --color-beginner-text: #ffffff;
+    --color-intermediate-bg: var(--color-gold);
+    --color-intermediate-text: var(--color-text);
+    --color-advanced-bg: var(--color-wine);
+    --color-advanced-text: #ffffff;
+    --color-no-level-bg: var(--color-slate);
+    --color-no-level-text: #ffffff;
+
+    /* Bordes */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 14px;
+    --radius-tab: 10px 10px 0 0;
+
+    --shadow-card: 0 4px 12px rgba(31, 43, 77, 0.05);
+    --shadow-hover: 0 10px 24px rgba(31, 43, 77, 0.14);
+    --shadow-modal: 0 24px 64px rgba(26, 31, 46, 0.28);
+    --focus-ring: 0 0 0 3px rgba(31, 43, 77, 0.12);
+
+    --color-overlay: rgba(26, 31, 46, 0.32);
+
+    /* Animaciones */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Kendo */
+    --kendo-font-family: var(--font-family);
+    --kendo-color-primary: var(--color-primary);
+    --kendo-color-error: var(--color-danger);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Inputs de Kendo */
+.k-input,
+.k-picker {
+    border-radius: var(--radius-sm);
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    font-size: 14px;
+}
+
+.k-input-inner::placeholder {
+    color: var(--color-text-placeholder);
+}
+
+.k-input.k-focus,
+.k-picker.k-focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+}
+
+.k-input.k-invalid,
+.k-picker.k-invalid {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger-bg);
+}
+
+/* Botón del calendario */
+.k-input .k-input-button,
+.k-picker .k-input-button {
+    background-color: var(--color-chip);
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+}
+
+/* Animaciones reutilizables */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

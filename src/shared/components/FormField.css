@@ -1,0 +1,46 @@
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-field__required {
+    color: var(--color-danger);
+}
+
+.form-field__optional {
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.form-field__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.form-field__error {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-danger);
+}
+
+.form-field__hint {
+    margin-left: auto;
+    color: var(--color-text-muted);
+}
+
+/* Inputs de Kendo */
+.form-field .k-input,
+.form-field .k-picker {
+    min-height: 42px;
+}
