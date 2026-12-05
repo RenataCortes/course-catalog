@@ -8,9 +8,7 @@ export function Header({ children, actions }) {
                     <span className="header__name">Cursia</span>
                 </a>
 
-                {/* Espacio del centro (aquí irá el buscador en el paso 12) */}
                 {children && <div className="header__center">{children}</div>}
-
                 {actions && <div className="header__actions">{actions}</div>}
             </div>
 
