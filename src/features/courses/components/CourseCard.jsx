@@ -1,18 +1,33 @@
-import { Card, CardHeader, CardBody, CardActions } from '@progress/kendo-react-layout';
-import { Button } from '@progress/kendo-react-buttons';
-import { GraduationCap, FileText, CalendarDays, Pencil, Trash2 } from 'lucide-react';
+import { Card, CardHeader, CardBody } from '@progress/kendo-react-layout';
+import { GraduationCap, FileText, CalendarDays, Eye, Pencil, Trash2 } from 'lucide-react';
+import { ActionMenu } from '../../../shared/components/ActionMenu';
 import { LevelBadge } from './LevelBadge';
 import { InfoItem } from '../../../shared/components/InfoItem';
 import { formatIsoDate } from '../../../shared/utils/formatDate';
 import './CourseCard.css';
 
-// Componente que representa una tarjeta de curso
-export function CourseCard({ course, onEdit, onDelete }) {
+export function CourseCard({ course, onView, onEdit, onDelete }) {
     return (
         <Card className="course-card">
             <CardHeader className="course-card__header">
                 <LevelBadge level={course.level} />
                 <h3 className="course-card__title">{course.title}</h3>
+
+                <div className="course-card__menu">
+                    <ActionMenu
+                        label={`Opciones de ${course.title}`}
+                        items={[
+                            { label: 'Ver más', icon: Eye, onClick: () => onView(course) },
+                            { label: 'Editar', icon: Pencil, onClick: () => onEdit(course) },
+                            {
+                                label: 'Eliminar',
+                                icon: Trash2,
+                                variant: 'danger',
+                                onClick: () => onDelete(course),
+                            },
+                        ]}
+                    />
+                </div>
             </CardHeader>
 
             <CardBody className="course-card__body">
@@ -28,18 +43,6 @@ export function CourseCard({ course, onEdit, onDelete }) {
                     value={formatIsoDate(course.start_date)}
                 />
             </CardBody>
-
-            <CardActions className="course-card__actions">
-                <Button themeColor="primary" onClick={() => onEdit(course)}>
-                    <Pencil size={16} aria-hidden="true" />
-                    Editar
-                </Button>
-
-                <Button themeColor="error" onClick={() => onDelete(course)}>
-                    <Trash2 size={16} aria-hidden="true" />
-                    Eliminar
-                </Button>
-            </CardActions>
         </Card>
     );
 }

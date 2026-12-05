@@ -9,6 +9,7 @@ import { ConfirmDialog } from './shared/components/ConfirmDialog';
 import { CourseFilters } from './features/courses/components/CourseFilters';
 import { CourseList } from './features/courses/components/CourseList';
 import { CourseFormDialog } from './features/courses/components/CourseFormDialog';
+import { CourseDetailDialog } from './features/courses/components/CourseDetailDialog';
 import { EMPTY_FILTERS, filterCourses, hasActiveFilters } from './features/courses/utils/courseFilters';
 
 export default function App() {
@@ -18,8 +19,9 @@ export default function App() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingCourse, setEditingCourse] = useState(null);
   const [courseToDelete, setCourseToDelete] = useState(null);
+  const [viewingCourse, setViewingCourse] = useState(null);
 
-  // Valores filtrados y si hay filtros activos
+  // Valores filtrados
   const filteredCourses = filterCourses(courses, filters);
   const isFiltering = hasActiveFilters(filters);
 
@@ -38,6 +40,15 @@ export default function App() {
   // Filtros
   function handleClearFilters() {
     setFilters(EMPTY_FILTERS);
+  }
+
+  // Detalle del curso
+  function handleView(course) {
+    setViewingCourse(course);
+  }
+
+  function handleCloseView() {
+    setViewingCourse(null);
   }
 
   // Formulario de curso
@@ -66,6 +77,7 @@ export default function App() {
     handleCloseForm();
   }
 
+  // Eliminar curso
   function handleDelete(course) {
     setCourseToDelete(course);
   }
@@ -79,7 +91,6 @@ export default function App() {
     setCourseToDelete(null);
   }
 
-  // Muestra el contenido principal según el estado de la aplicación
   function renderContent() {
     if (isLoading) {
       return <p>Cargando cursos...</p>;
@@ -92,10 +103,9 @@ export default function App() {
           title="Aún no hay cursos"
           description="Crea tu primer curso para empezar a armar el catálogo."
           action={
-            <Button themeColor="primary" onClick={handleCreate}>
-              <Plus size={16} aria-hidden="true" />
+            <AppButton variant="primary" icon={Plus} onClick={handleCreate}>
               Crear curso
-            </Button>
+            </AppButton>
           }
         />
       );
@@ -108,10 +118,9 @@ export default function App() {
           title="No se encontraron cursos"
           description="Prueba con otros filtros o límpialos para ver todos los cursos."
           action={
-            <Button onClick={handleClearFilters}>
-              <X size={16} aria-hidden="true" />
+            <AppButton variant="primary" icon={BrushCleaning} onClick={handleClearFilters}>
               Limpiar filtros
-            </Button>
+            </AppButton>
           }
         />
       );
@@ -120,6 +129,7 @@ export default function App() {
     return (
       <CourseList
         courses={filteredCourses}
+        onView={handleView}
         onEdit={handleEdit}
         onDelete={handleDelete}
       />
@@ -144,6 +154,10 @@ export default function App() {
       />
 
       {renderContent()}
+
+      {viewingCourse && (
+        <CourseDetailDialog course={viewingCourse} onClose={handleCloseView} />
+      )}
 
       {isFormOpen && (
         <CourseFormDialog

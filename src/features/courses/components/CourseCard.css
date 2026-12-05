@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: visible;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
@@ -15,6 +16,9 @@
 }
 
 .course-card__header {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -25,6 +29,7 @@
 
 .course-card__title {
   margin: 0;
+  padding-right: 36px;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-primary);
@@ -36,9 +41,8 @@
   gap: 14px;
 }
 
-.course-card__actions {
-  display: flex;
-  gap: 8px;
-  margin-top: auto;
-  border-top: 1px solid var(--color-border);
+.course-card__menu {
+  position: absolute;
+  top: 14px;
+  right: 12px;
 }
