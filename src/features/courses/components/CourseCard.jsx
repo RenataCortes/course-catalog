@@ -1,17 +1,38 @@
-import { Card, CardHeader, CardBody } from '@progress/kendo-react-layout';
-import { GraduationCap, FileText, CalendarDays, Eye, Pencil, Trash2 } from 'lucide-react';
+import { Card, CardBody } from '@progress/kendo-react-layout';
+import { CalendarDays, Eye, Pencil, Trash2 } from 'lucide-react';
 import { ActionMenu } from '../../../shared/components/ActionMenu';
-import { LevelBadge } from './LevelBadge';
 import { InfoItem } from '../../../shared/components/InfoItem';
 import { formatIsoDate } from '../../../shared/utils/formatDate';
+import { getInitials } from '../../../shared/utils/getInitials';
+import { LevelTab } from './LevelTab';
 import './CourseCard.css';
 
 export function CourseCard({ course, onView, onEdit, onDelete }) {
     return (
-        <Card className="course-card">
-            <CardHeader className="course-card__header">
-                <LevelBadge level={course.level} />
-                <h3 className="course-card__title">{course.title}</h3>
+        <article className="course-card">
+            <LevelTab level={course.level} />
+
+            <Card className="course-card__box">
+                <CardBody className="course-card__body">
+                    <h3 className="course-card__title">{course.title}</h3>
+
+                    <p className="course-card__description">
+                        {course.description || 'Sin descripción'}
+                    </p>
+
+                    <div className="course-card__meta">
+                        <InfoItem
+                            label="Instructor"
+                            value={course.teacher}
+                            initials={getInitials(course.teacher)}
+                        />
+                        <InfoItem
+                            label="Fecha de inicio"
+                            value={formatIsoDate(course.start_date)}
+                            icon={CalendarDays}
+                        />
+                    </div>
+                </CardBody>
 
                 <div className="course-card__menu">
                     <ActionMenu
@@ -28,21 +49,7 @@ export function CourseCard({ course, onView, onEdit, onDelete }) {
                         ]}
                     />
                 </div>
-            </CardHeader>
-
-            <CardBody className="course-card__body">
-                <InfoItem icon={GraduationCap} label="Instructor" value={course.teacher} />
-                <InfoItem
-                    icon={FileText}
-                    label="Descripción"
-                    value={course.description || 'Sin descripción'}
-                />
-                <InfoItem
-                    icon={CalendarDays}
-                    label="Fecha de inicio"
-                    value={formatIsoDate(course.start_date)}
-                />
-            </CardBody>
-        </Card>
+            </Card>
+        </article>
     );
 }

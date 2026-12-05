@@ -1,15 +1,19 @@
 import './InfoItem.css';
 
-// Componente que muestra la información del curso
-export function InfoItem({ icon: Icon, label, value }) {
+export function InfoItem({ label, value, icon: Icon, initials }) {
     return (
         <div className="info-item">
-            <Icon className="info-item__icon" size={18} aria-hidden="true" />
+            <span className="info-item__label">{label}</span>
 
-            <div className="info-item__content">
-                <span className="info-item__label">{label}</span>
+            <span className={`info-item__chip ${initials ? 'info-item__chip--avatar' : ''}`}>
+                {initials && (
+                    <span className="info-item__avatar" aria-hidden="true">
+                        {initials}
+                    </span>
+                )}
+                {Icon && <Icon className="info-item__icon" size={14} aria-hidden="true" />}
                 <span className="info-item__value">{value}</span>
-            </div>
+            </span>
         </div>
     );
 }

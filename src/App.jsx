@@ -7,6 +7,7 @@ import { PageHeader } from './shared/components/PageHeader';
 import { EmptyState } from './shared/components/EmptyState';
 import { ConfirmDialog } from './shared/components/ConfirmDialog';
 import { CourseFilters } from './features/courses/components/CourseFilters';
+import { SearchBox } from './shared/components/SearchBox';
 import { CourseList } from './features/courses/components/CourseList';
 import { CourseFormDialog } from './features/courses/components/CourseFormDialog';
 import { CourseDetailDialog } from './features/courses/components/CourseDetailDialog';
@@ -40,6 +41,10 @@ export default function App() {
   // Filtros
   function handleClearFilters() {
     setFilters(EMPTY_FILTERS);
+  }
+
+  function handleSearch(title) {
+    setFilters({ ...filters, title });
   }
 
   // Detalle del curso
@@ -138,6 +143,14 @@ export default function App() {
 
   return (
     <MainLayout
+      headerCenter={
+        <SearchBox
+          value={filters.title}
+          onChange={handleSearch}
+          placeholder="Buscar cursos por título..."
+          label="Buscar cursos por título"
+        />
+      }
       headerActions={
         <AppButton variant="primary" icon={Plus} onClick={handleCreate}>
           Crear curso
