@@ -29,7 +29,12 @@ export function filterCourses(courses, filters) {
     });
 }
 
+// Cuenta cuántos filtros están activos
+export function countActiveFilters(filters) {
+    return [filters.title.trim(), filters.level, filters.startDate].filter(Boolean).length;
+}
+
 // Comprueba si hay algún filtro activo
 export function hasActiveFilters(filters) {
-    return filters.title.trim() !== '' || filters.level !== '' || filters.startDate !== '';
+    return countActiveFilters(filters) > 0;
 }

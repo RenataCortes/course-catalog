@@ -1,27 +1,120 @@
 .course-filters {
+    position: relative;
+}
+
+.course-filters__trigger--open.app-button {
+    border: 1.5px solid var(--color-primary);
+    background-color: var(--color-chip);
+}
+
+/* Cantidad de filtros activos */
+.course-filters__count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    padding: 16px;
-    margin-bottom: 24px;
+    justify-content: center;
+    border-radius: 6px;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-size: 12px;
+}
+
+/* Panel flotante */
+.course-filters__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    width: 300px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hover);
 }
 
-.course-filters__level {
-    flex: 0 1 220px;
+.course-filters__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
 }
 
-.course-filters__date {
-    flex: 0 1 180px;
+.course-filters__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-@media (max-width: 640px) {
+.course-filters__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text);
+}
 
-    .course-filters__level,
-    .course-filters__date {
-        flex-basis: 100%;
+.course-filters__options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.course-filters__option {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.course-filters__option:hover {
+    background-color: var(--color-hover);
+}
+
+.course-filters__option:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+}
+
+/* Opción elegida */
+.course-filters__option[aria-checked='true'] {
+    border: 1.5px solid var(--color-primary);
+    background-color: var(--color-chip);
+    font-weight: 600;
+}
+
+.course-filters .k-picker,
+.course-filters .k-input {
+    height: 38px;
+    border-radius: var(--radius-sm);
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+}
+
+.course-filters .k-input.k-focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(31, 43, 77, 0.12);
+}
+
+.course-filters .k-input-button {
+    background-color: var(--color-chip);
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+    .course-filters__panel {
+        right: auto;
+        left: 0;
+        width: min(300px, calc(100vw - 48px));
     }
 }

@@ -2,16 +2,21 @@ import { useState } from 'react';
 import { Plus, SearchX, BookOpen, BrushCleaning } from 'lucide-react';
 import { useCourses } from './features/courses/hooks/useCourses';
 import { AppButton } from './shared/components/AppButton';
+import { SearchBox } from './shared/components/SearchBox';
 import { MainLayout } from './shared/layout/MainLayout';
 import { PageHeader } from './shared/components/PageHeader';
 import { EmptyState } from './shared/components/EmptyState';
 import { ConfirmDialog } from './shared/components/ConfirmDialog';
 import { CourseFilters } from './features/courses/components/CourseFilters';
-import { SearchBox } from './shared/components/SearchBox';
 import { CourseList } from './features/courses/components/CourseList';
 import { CourseFormDialog } from './features/courses/components/CourseFormDialog';
 import { CourseDetailDialog } from './features/courses/components/CourseDetailDialog';
-import { EMPTY_FILTERS, filterCourses, hasActiveFilters } from './features/courses/utils/courseFilters';
+import {
+  EMPTY_FILTERS,
+  filterCourses,
+  hasActiveFilters,
+  countActiveFilters,
+} from './features/courses/utils/courseFilters';
 
 export default function App() {
   const { courses, isLoading, addCourse, updateCourse, deleteCourse } = useCourses();
@@ -22,7 +27,7 @@ export default function App() {
   const [courseToDelete, setCourseToDelete] = useState(null);
   const [viewingCourse, setViewingCourse] = useState(null);
 
-  // Valores filtrados
+  // Valores filtrados y si hay filtros activos
   const filteredCourses = filterCourses(courses, filters);
   const isFiltering = hasActiveFilters(filters);
 
@@ -39,15 +44,19 @@ export default function App() {
   }
 
   // Filtros
-  function handleClearFilters() {
-    setFilters(EMPTY_FILTERS);
-  }
-
   function handleSearch(title) {
     setFilters({ ...filters, title });
   }
 
-  // Detalle del curso
+  function handleApplyFilters(panelFilters) {
+    setFilters({ ...filters, ...panelFilters });
+  }
+
+  function handleClearFilters() {
+    setFilters(EMPTY_FILTERS);
+  }
+
+  // Detalle del curso (Ver más)
   function handleView(course) {
     setViewingCourse(course);
   }
@@ -96,6 +105,7 @@ export default function App() {
     setCourseToDelete(null);
   }
 
+  // Muestra el contenido principal según el estado de la aplicación
   function renderContent() {
     if (isLoading) {
       return <p>Cargando cursos...</p>;
@@ -121,7 +131,7 @@ export default function App() {
         <EmptyState
           icon={SearchX}
           title="No se encontraron cursos"
-          description="Prueba con otros filtros o límpialos para ver todos los cursos."
+          description="Prueba con otros filtros o límpialos para ver todo el catálogo."
           action={
             <AppButton variant="primary" icon={BrushCleaning} onClick={handleClearFilters}>
               Limpiar filtros
@@ -151,19 +161,22 @@ export default function App() {
           label="Buscar cursos por título"
         />
       }
-      headerActions={
-        <AppButton variant="primary" icon={Plus} onClick={handleCreate}>
-          Crear curso
-        </AppButton>
-      }
     >
-      <PageHeader title="Cursos" subtitle={getSubtitle()} />
-
-      <CourseFilters
-        filters={filters}
-        onChange={setFilters}
-        onClear={handleClearFilters}
-        hasFilters={isFiltering}
+      <PageHeader
+        title="Cursos"
+        subtitle={getSubtitle()}
+        actions={
+          <>
+            <CourseFilters
+              filters={filters}
+              activeCount={countActiveFilters(filters)}
+              onApply={handleApplyFilters}
+            />
+            <AppButton variant="primary" icon={Plus} onClick={handleCreate}>
+              Crear curso
+            </AppButton>
+          </>
+        }
       />
 
       {renderContent()}

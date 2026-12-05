@@ -1,34 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Ellipsis } from 'lucide-react';
+import { useDismiss } from '../hooks/useDismiss';
 import './ActionMenu.css';
 
 export function ActionMenu({ items, label = 'Más opciones' }) {
     const [isOpen, setIsOpen] = useState(false);
     const menuRef = useRef(null);
 
-    useEffect(() => {
-        if (!isOpen) return;
-
-        function handleClickOutside(event) {
-            if (!menuRef.current.contains(event.target)) {
-                setIsOpen(false);
-            }
-        }
-
-        function handleKeyDown(event) {
-            if (event.key === 'Escape') {
-                setIsOpen(false);
-            }
-        }
-
-        document.addEventListener('mousedown', handleClickOutside);
-        document.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-            document.removeEventListener('keydown', handleKeyDown);
-        };
-    }, [isOpen]);
+    useDismiss(menuRef, isOpen, () => setIsOpen(false));
 
     function handleItemClick(item) {
         setIsOpen(false);
