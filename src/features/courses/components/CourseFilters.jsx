@@ -15,6 +15,7 @@ const LEVEL_OPTIONS = [{ value: '', label: 'Todos' }].concat(
 export function CourseFilters({ filters, activeCount, onApply }) {
     const [isOpen, setIsOpen] = useState(false);
     const [draft, setDraft] = useState({ level: '', startDate: '' });
+    const [panelElement, setPanelElement] = useState(null);
     const containerRef = useRef(null);
 
     useDismiss(containerRef, isOpen, () => setIsOpen(false));
@@ -45,7 +46,11 @@ export function CourseFilters({ filters, activeCount, onApply }) {
             </AppButton>
 
             {isOpen && (
-                <section className="course-filters__panel" aria-label="Panel de filtros">
+                <section
+                    ref={setPanelElement}
+                    className="course-filters__panel"
+                    aria-label="Panel de filtros"
+                >
                     <h2 className="course-filters__title">Filtrar cursos</h2>
 
                     <div className="course-filters__group">
@@ -83,7 +88,7 @@ export function CourseFilters({ filters, activeCount, onApply }) {
                             value={isoToDate(draft.startDate)}
                             format="dd/MM/yyyy"
                             formatPlaceholder={{ day: 'dd', month: 'mm', year: 'aaaa' }}
-                            popupSettings={{ appendTo: containerRef.current }}
+                            popupSettings={{ appendTo: panelElement }}
                             onChange={(event) =>
                                 setDraft({ ...draft, startDate: dateToIso(event.value) })
                             }

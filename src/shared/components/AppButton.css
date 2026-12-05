@@ -8,6 +8,9 @@
     font-family: var(--font-family);
     font-weight: 600;
     line-height: 1;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
     cursor: pointer;
     transition: background-color 0.15s, border-color 0.15s;
 }
@@ -18,28 +21,11 @@
     gap: 8px;
 }
 
-/* Tamaños */
-.app-button--md {
-    height: 40px;
-    padding: 0 18px;
-    font-size: 14px;
-}
-
-.app-button--sm {
-    height: 34px;
-    padding: 0 12px;
-    font-size: 13px;
-}
-
-.app-button--full {
-    width: 100%;
-}
-
 /* Variantes */
 .app-button--primary {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-surface);
 }
 
 .app-button--primary:hover:not(:disabled) {
@@ -70,7 +56,7 @@
 .app-button--danger-solid {
     background-color: var(--color-danger);
     border-color: var(--color-danger);
-    color: #ffffff;
+    color: var(--color-surface);
 }
 
 .app-button--danger-solid:hover:not(:disabled) {
