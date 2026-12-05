@@ -7,6 +7,7 @@ import { MainLayout } from './shared/layout/MainLayout';
 import { PageHeader } from './shared/components/PageHeader';
 import { EmptyState } from './shared/components/EmptyState';
 import { ConfirmDialog } from './shared/components/ConfirmDialog';
+import { notify } from './shared/utils/notify';
 import { CourseFilters } from './features/courses/components/CourseFilters';
 import { ActiveFilters } from './features/courses/components/ActiveFilters';
 import { CourseList } from './features/courses/components/CourseList';
@@ -89,8 +90,10 @@ export default function App() {
   function handleSaveCourse(values) {
     if (editingCourse) {
       updateCourse(editingCourse.id, values);
+      notify.info('Cambios guardados');
     } else {
       addCourse(values);
+      notify.success('Curso creado correctamente');
     }
 
     handleCloseForm();
@@ -107,6 +110,7 @@ export default function App() {
 
   function handleConfirmDelete() {
     deleteCourse(courseToDelete.id);
+    notify.danger(`Se eliminó "${courseToDelete.title}"`);
     setCourseToDelete(null);
   }
 

@@ -1,5 +1,6 @@
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { AppToaster } from '../components/AppToaster';
 import './MainLayout.css';
 
 export function MainLayout({ headerCenter, headerActions, children }) {
@@ -12,6 +13,7 @@ export function MainLayout({ headerCenter, headerActions, children }) {
             </main>
 
             <Footer />
+            <AppToaster />
         </div>
     );
 }
