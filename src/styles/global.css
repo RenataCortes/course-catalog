@@ -59,6 +59,11 @@
 
     --color-overlay: rgba(26, 31, 46, 0.32);
 
+    /* Animaciones */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
     --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     /* Kendo */
@@ -119,4 +124,43 @@ body {
     background-color: var(--color-chip);
     border-color: var(--color-border);
     color: var(--color-text-muted);
+}
+
+/* Animaciones reutilizables */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

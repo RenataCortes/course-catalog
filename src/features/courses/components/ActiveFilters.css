@@ -24,6 +24,7 @@
     background-color: var(--color-surface);
     font-size: 13px;
     color: var(--color-text);
+    animation: pop-in var(--duration-fast) var(--ease-out);
 }
 
 .active-filters__value {

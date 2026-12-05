@@ -3,6 +3,7 @@
   flex-direction: column;
   height: 100%;
   transition: transform 0.2s ease;
+  animation: fade-up var(--duration-normal) var(--ease-out) backwards;
 }
 
 .course-card:hover {

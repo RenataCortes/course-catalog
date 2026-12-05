@@ -19,12 +19,6 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .skeleton {
-        animation: none;
-    }
-}
-
 .course-skeleton {
     display: flex;
     flex-direction: column;
