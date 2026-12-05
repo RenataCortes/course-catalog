@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, SearchX, BookOpen, X } from 'lucide-react';
+import { Plus, SearchX, BookOpen, BrushCleaning } from 'lucide-react';
 import { useCourses } from './features/courses/hooks/useCourses';
 import { AppButton } from './shared/components/AppButton';
 import { MainLayout } from './shared/layout/MainLayout';
@@ -155,15 +155,12 @@ export default function App() {
 
       {courseToDelete && (
         <ConfirmDialog
-          title="Eliminar curso"
+          title="¿Eliminar este curso?"
           message={
-            <>
-              <p>
-                ¿Seguro que quieres eliminar el curso{' '}
-                <strong>"{courseToDelete.title}"</strong>?
-              </p>
-              <p>Esta acción no se puede deshacer.</p>
-            </>
+            <p>
+              Vas a eliminar <strong>"{courseToDelete.title}"</strong>. Esta acción no se puede
+              deshacer.
+            </p>
           }
           confirmText="Eliminar"
           onConfirm={handleConfirmDelete}

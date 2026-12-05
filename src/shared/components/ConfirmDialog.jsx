@@ -1,33 +1,31 @@
-import { Dialog, DialogActionsBar } from '@progress/kendo-react-dialogs';
-import { Button } from '@progress/kendo-react-buttons';
-import { TriangleAlert, Trash2 } from 'lucide-react';
+import { Trash2, X } from 'lucide-react';
+import { Modal } from './Modal';
+import { AppButton } from './AppButton';
 import './ConfirmDialog.css';
 
-export function ConfirmDialog({
-    title,
-    message,
-    confirmText = 'Confirmar',
-    onConfirm,
-    onCancel,
-}) {
+export function ConfirmDialog({ title, message, confirmText = 'Confirmar', onConfirm, onCancel }) {
     return (
-        <Dialog title={title} onClose={onCancel} width="min(440px, calc(100vw - 32px))">
+        <Modal
+            onClose={onCancel}
+            width={440}
+            footer={
+                <>
+                    <AppButton variant="danger-solid" icon={Trash2} onClick={onConfirm}>
+                        {confirmText}
+                    </AppButton>
+                    <AppButton variant="secondary" icon={X} onClick={onCancel}>
+                        Cancelar
+                    </AppButton>
+                </>
+            }
+        >
             <div className="confirm-dialog">
-                <div className="confirm-dialog__icon">
-                    <TriangleAlert size={24} aria-hidden="true" />
-                </div>
-
+                <span className="confirm-dialog__icon">
+                    <Trash2 size={26} aria-hidden="true" />
+                </span>
+                <h2 className="confirm-dialog__title">{title}</h2>
                 <div className="confirm-dialog__message">{message}</div>
             </div>
-
-            <DialogActionsBar layout="end">
-                <Button onClick={onCancel}>Cancelar</Button>
-
-                <Button themeColor="error" onClick={onConfirm}>
-                    <Trash2 size={16} aria-hidden="true" />
-                    {confirmText}
-                </Button>
-            </DialogActionsBar>
-        </Dialog>
+        </Modal>
     );
 }
