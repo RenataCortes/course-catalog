@@ -1,6 +1,6 @@
 .skeleton {
     display: block;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: linear-gradient(90deg,
             var(--color-chip) 25%,
             var(--color-hover) 50%,
@@ -33,7 +33,7 @@
 .course-skeleton__tab {
     width: 104px;
     height: 27px;
-    border-radius: 10px 10px 0 0;
+    border-radius: var(--radius-tab);
 }
 
 .course-skeleton__box {
