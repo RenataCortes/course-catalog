@@ -1,0 +1,13 @@
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: -12px 0 24px;
+}
+
+.active-filters__label {
+    margin-right: 4px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}

@@ -1,0 +1,90 @@
+.app-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.app-button .k-button-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tamaños */
+.app-button--md {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+}
+
+.app-button--sm {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+.app-button--full {
+    width: 100%;
+}
+
+/* Variantes */
+.app-button--primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.app-button--primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.app-button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+}
+
+.app-button--secondary:hover:not(:disabled) {
+    background-color: var(--color-hover);
+}
+
+.app-button--danger {
+    background-color: var(--color-surface);
+    border-color: var(--color-danger-border);
+    color: var(--color-danger);
+}
+
+.app-button--danger:hover:not(:disabled) {
+    background-color: var(--color-danger-bg);
+}
+
+.app-button--danger-solid {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+    color: #ffffff;
+}
+
+.app-button--danger-solid:hover:not(:disabled) {
+    background-color: var(--color-wine);
+    border-color: var(--color-wine);
+}
+
+/* Estados */
+.app-button:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+}
+
+.app-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

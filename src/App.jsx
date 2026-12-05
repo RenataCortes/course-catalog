@@ -1,15 +1,25 @@
 import { useState } from 'react';
-import { Button } from '@progress/kendo-react-buttons';
-import { Plus, SearchX, BookOpen, X } from 'lucide-react';
-import { useCourses } from './hooks/useCourses';
-import { MainLayout } from './components/layout/MainLayout';
-import { PageHeader } from './components/shared/PageHeader';
-import { EmptyState } from './components/shared/EmptyState';
-import { ConfirmDialog } from './components/shared/ConfirmDialog';
-import { CourseFilters } from './components/courses/CourseFilters';
-import { CourseList } from './components/courses/CourseList';
-import { CourseFormDialog } from './components/courses/CourseFormDialog';
-import { EMPTY_FILTERS, filterCourses, hasActiveFilters } from './utils/courseFilters';
+import { Plus, SearchX, BookOpen, BrushCleaning } from 'lucide-react';
+import { useCourses } from './features/courses/hooks/useCourses';
+import { AppButton } from './shared/components/AppButton';
+import { SearchBox } from './shared/components/SearchBox';
+import { MainLayout } from './shared/layout/MainLayout';
+import { PageHeader } from './shared/components/PageHeader';
+import { EmptyState } from './shared/components/EmptyState';
+import { ConfirmDialog } from './shared/components/ConfirmDialog';
+import { notify } from './shared/utils/notify';
+import { CourseFilters } from './features/courses/components/CourseFilters';
+import { ActiveFilters } from './features/courses/components/ActiveFilters';
+import { CourseList } from './features/courses/components/CourseList';
+import { CourseListSkeleton } from './features/courses/components/CourseListSkeleton';
+import { CourseFormDialog } from './features/courses/components/CourseFormDialog';
+import { CourseDetailDialog } from './features/courses/components/CourseDetailDialog';
+import {
+  EMPTY_FILTERS,
+  filterCourses,
+  hasActiveFilters,
+  countActiveFilters,
+} from './features/courses/utils/courseFilters';
 
 export default function App() {
   const { courses, isLoading, addCourse, updateCourse, deleteCourse } = useCourses();
@@ -18,6 +28,7 @@ export default function App() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingCourse, setEditingCourse] = useState(null);
   const [courseToDelete, setCourseToDelete] = useState(null);
+  const [viewingCourse, setViewingCourse] = useState(null);
 
   // Valores filtrados y si hay filtros activos
   const filteredCourses = filterCourses(courses, filters);
@@ -36,8 +47,29 @@ export default function App() {
   }
 
   // Filtros
+  function handleSearch(title) {
+    setFilters({ ...filters, title });
+  }
+
+  function handleApplyFilters(panelFilters) {
+    setFilters({ ...filters, ...panelFilters });
+  }
+
+  function handleRemoveFilter(field) {
+    setFilters({ ...filters, [field]: '' });
+  }
+
   function handleClearFilters() {
     setFilters(EMPTY_FILTERS);
+  }
+
+  // Detalle del curso (Ver más)
+  function handleView(course) {
+    setViewingCourse(course);
+  }
+
+  function handleCloseView() {
+    setViewingCourse(null);
   }
 
   // Formulario de curso
@@ -59,13 +91,16 @@ export default function App() {
   function handleSaveCourse(values) {
     if (editingCourse) {
       updateCourse(editingCourse.id, values);
+      notify.info('Cambios guardados');
     } else {
       addCourse(values);
+      notify.success('Curso creado correctamente');
     }
 
     handleCloseForm();
   }
 
+  // Eliminar curso
   function handleDelete(course) {
     setCourseToDelete(course);
   }
@@ -76,13 +111,14 @@ export default function App() {
 
   function handleConfirmDelete() {
     deleteCourse(courseToDelete.id);
+    notify.danger(`Se eliminó "${courseToDelete.title}"`);
     setCourseToDelete(null);
   }
 
   // Muestra el contenido principal según el estado de la aplicación
   function renderContent() {
     if (isLoading) {
-      return <p>Cargando cursos...</p>;
+      return <CourseListSkeleton />;
     }
 
     if (courses.length === 0) {
@@ -92,10 +128,9 @@ export default function App() {
           title="Aún no hay cursos"
           description="Crea tu primer curso para empezar a armar el catálogo."
           action={
-            <Button themeColor="primary" onClick={handleCreate}>
-              <Plus size={16} aria-hidden="true" />
+            <AppButton variant="primary" icon={Plus} onClick={handleCreate}>
               Crear curso
-            </Button>
+            </AppButton>
           }
         />
       );
@@ -106,12 +141,11 @@ export default function App() {
         <EmptyState
           icon={SearchX}
           title="No se encontraron cursos"
-          description="Prueba con otros filtros o límpialos para ver todos los cursos."
+          description="Prueba con otros filtros o límpialos para ver todo el catálogo."
           action={
-            <Button onClick={handleClearFilters}>
-              <X size={16} aria-hidden="true" />
+            <AppButton variant="primary" icon={BrushCleaning} onClick={handleClearFilters}>
               Limpiar filtros
-            </Button>
+            </AppButton>
           }
         />
       );
@@ -120,6 +154,7 @@ export default function App() {
     return (
       <CourseList
         courses={filteredCourses}
+        onView={handleView}
         onEdit={handleEdit}
         onDelete={handleDelete}
       />
@@ -128,23 +163,39 @@ export default function App() {
 
   return (
     <MainLayout
-      headerActions={
-        <Button themeColor="primary" size="large" onClick={handleCreate}>
-          <Plus size={18} aria-hidden="true" />
-          Crear curso
-        </Button>
+      headerCenter={
+        <SearchBox
+          value={filters.title}
+          onChange={handleSearch}
+          placeholder="Buscar cursos por título..."
+          label="Buscar cursos por título"
+        />
       }
     >
-      <PageHeader title="Cursos" subtitle={getSubtitle()} />
-
-      <CourseFilters
-        filters={filters}
-        onChange={setFilters}
-        onClear={handleClearFilters}
-        hasFilters={isFiltering}
+      <PageHeader
+        title="Cursos"
+        subtitle={getSubtitle()}
+        actions={
+          <>
+            <CourseFilters
+              filters={filters}
+              activeCount={countActiveFilters(filters)}
+              onApply={handleApplyFilters}
+            />
+            <AppButton variant="primary" icon={Plus} onClick={handleCreate}>
+              Crear curso
+            </AppButton>
+          </>
+        }
       />
 
+      <ActiveFilters filters={filters} onRemove={handleRemoveFilter} />
+
       {renderContent()}
+
+      {viewingCourse && (
+        <CourseDetailDialog course={viewingCourse} onClose={handleCloseView} />
+      )}
 
       {isFormOpen && (
         <CourseFormDialog
@@ -156,15 +207,12 @@ export default function App() {
 
       {courseToDelete && (
         <ConfirmDialog
-          title="Eliminar curso"
+          title="¿Eliminar este curso?"
           message={
-            <>
-              <p>
-                ¿Seguro que quieres eliminar el curso{' '}
-                <strong>"{courseToDelete.title}"</strong>?
-              </p>
-              <p>Esta acción no se puede deshacer.</p>
-            </>
+            <p>
+              Vas a eliminar <strong>"{courseToDelete.title}"</strong>. Esta acción no se puede
+              deshacer.
+            </p>
           }
           confirmText="Eliminar"
           onConfirm={handleConfirmDelete}

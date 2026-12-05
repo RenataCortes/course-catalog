@@ -21,7 +21,8 @@
     "@progress/kendo-theme-bootstrap": "^14.11.1",
     "lucide-react": "^1.86.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-hot-toast": "^2.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
