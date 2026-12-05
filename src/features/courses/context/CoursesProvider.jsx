@@ -1,22 +1,32 @@
-import { useEffect, useState } from "react";
-import { CoursesContext } from "./CoursesContext";
-import { loadCourses, saveCourses } from "../utils/storage";
+import { useEffect, useState } from 'react';
+import { CoursesContext } from './CoursesContext';
+import { loadCourses, saveCourses } from '../utils/storage';
 
-// Ruta del archivo JSON que contiene los cursos iniciales
 const INITIAL_COURSES = '/courses.json';
 
-// Manejo de los estados de los cursos
+// Tiempo de la "carga fingida" para que se vea el esqueleto
+const LOADING_DELAY_MS = 800;
+
+function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export function CoursesProvider({ children }) {
     const [courses, setCourses] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
 
-    // Carga los cursos iniciales
     useEffect(() => {
         let ignore = false;
 
         async function loadInitialCourses() {
-            // En caso de que ya existan cursos guardados, tienen prioridad sobre los cursos iniciales
+            // Simula que los datos vienen de un servidor
+            await wait(LOADING_DELAY_MS);
 
+            if (ignore) {
+                return;
+            }
+
+            // En caso de que ya existan cursos guardados, tienen prioridad sobre los cursos iniciales
             const savedCourses = loadCourses();
 
             if (savedCourses !== null) {
@@ -68,29 +78,26 @@ export function CoursesProvider({ children }) {
         const courseWithId = {
             ...newCourse,
             id: Date.now(),
-        }
+        };
 
-        setCourses((currentCourse) => [...currentCourse, courseWithId]);
+        setCourses((currentCourses) => [...currentCourses, courseWithId]);
     }
 
     function updateCourse(id, updateData) {
         setCourses((currentCourses) =>
             currentCourses.map((course) =>
                 course.id === id ? { ...course, ...updateData, id } : course
-            ),
-        )
+            )
+        );
     }
 
     function deleteCourse(id) {
         setCourses((currentCourses) =>
-            currentCourses.filter((course) => course.id !== id),
+            currentCourses.filter((course) => course.id !== id)
         );
     }
 
-    // Contexto que se comparte con los componentes de la aplicación
     const value = { courses, isLoading, addCourse, updateCourse, deleteCourse };
 
-    return <CoursesContext value={value}>
-        {children}
-    </CoursesContext>
+    return <CoursesContext value={value}>{children}</CoursesContext>;
 }

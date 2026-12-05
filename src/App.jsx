@@ -11,6 +11,7 @@ import { notify } from './shared/utils/notify';
 import { CourseFilters } from './features/courses/components/CourseFilters';
 import { ActiveFilters } from './features/courses/components/ActiveFilters';
 import { CourseList } from './features/courses/components/CourseList';
+import { CourseListSkeleton } from './features/courses/components/CourseListSkeleton';
 import { CourseFormDialog } from './features/courses/components/CourseFormDialog';
 import { CourseDetailDialog } from './features/courses/components/CourseDetailDialog';
 import {
@@ -117,7 +118,7 @@ export default function App() {
   // Muestra el contenido principal según el estado de la aplicación
   function renderContent() {
     if (isLoading) {
-      return <p>Cargando cursos...</p>;
+      return <CourseListSkeleton />;
     }
 
     if (courses.length === 0) {
