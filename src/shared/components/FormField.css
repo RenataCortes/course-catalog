@@ -43,32 +43,4 @@
 .form-field .k-input,
 .form-field .k-picker {
     min-height: 42px;
-    border-radius: var(--radius-sm);
-    border-color: var(--color-border-strong);
-    background-color: var(--color-surface);
-    font-size: 14px;
-}
-
-.form-field .k-input-inner::placeholder {
-    color: var(--color-text-placeholder);
-}
-
-/* Hovers */
-.form-field .k-input.k-focus,
-.form-field .k-picker.k-focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(31, 43, 77, 0.12);
-}
-
-.form-field .k-input.k-invalid,
-.form-field .k-picker.k-invalid {
-    border-color: var(--color-danger);
-    background-color: var(--color-danger-bg);
-}
-
-/* Botón del calendario y flecha del nivel */
-.form-field .k-input-button {
-    background-color: var(--color-chip);
-    border-color: var(--color-border);
-    color: var(--color-text-muted);
 }
