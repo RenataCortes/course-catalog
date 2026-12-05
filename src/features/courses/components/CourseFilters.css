@@ -118,3 +118,7 @@
         width: min(300px, calc(100vw - 48px));
     }
 }
+
+.course-filters>.app-button {
+    width: 100%;
+}
