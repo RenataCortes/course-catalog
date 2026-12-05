@@ -65,7 +65,8 @@ Kendo muestra un aviso de licencia en la página y en la consola.
 
 Para activarla:
 
-1. Descarga tu archivo `kendo-ui-license.txt` desde tu cuenta de Telerik.
+1. En tu cuenta de Telerik, ve a **License Keys → Manual Setup** y descarga
+   `telerik-license.txt`.
 2. Colócalo en la **raíz** del proyecto (está en `.gitignore`, así que nunca se sube).
 3. Ejecuta:
 
