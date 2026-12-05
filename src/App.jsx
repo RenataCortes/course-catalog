@@ -8,6 +8,7 @@ import { PageHeader } from './shared/components/PageHeader';
 import { EmptyState } from './shared/components/EmptyState';
 import { ConfirmDialog } from './shared/components/ConfirmDialog';
 import { CourseFilters } from './features/courses/components/CourseFilters';
+import { ActiveFilters } from './features/courses/components/ActiveFilters';
 import { CourseList } from './features/courses/components/CourseList';
 import { CourseFormDialog } from './features/courses/components/CourseFormDialog';
 import { CourseDetailDialog } from './features/courses/components/CourseDetailDialog';
@@ -50,6 +51,10 @@ export default function App() {
 
   function handleApplyFilters(panelFilters) {
     setFilters({ ...filters, ...panelFilters });
+  }
+
+  function handleRemoveFilter(field) {
+    setFilters({ ...filters, [field]: '' });
   }
 
   function handleClearFilters() {
@@ -178,6 +183,10 @@ export default function App() {
           </>
         }
       />
+
+      <ActiveFilters filters={filters} onRemove={handleRemoveFilter} />
+
+      {renderContent()}
 
       {renderContent()}
 
