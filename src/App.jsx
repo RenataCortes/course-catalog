@@ -188,8 +188,6 @@ export default function App() {
 
       {renderContent()}
 
-      {renderContent()}
-
       {viewingCourse && (
         <CourseDetailDialog course={viewingCourse} onClose={handleCloseView} />
       )}
