@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from '@progress/kendo-react-buttons';
 import { Plus, SearchX, BookOpen, X } from 'lucide-react';
 import { useCourses } from './features/courses/hooks/useCourses';
+import { AppButton } from './shared/components/AppButton';
 import { MainLayout } from './shared/layout/MainLayout';
 import { PageHeader } from './shared/components/PageHeader';
 import { EmptyState } from './shared/components/EmptyState';
@@ -129,10 +129,9 @@ export default function App() {
   return (
     <MainLayout
       headerActions={
-        <Button themeColor="primary" size="large" onClick={handleCreate}>
-          <Plus size={18} aria-hidden="true" />
+        <AppButton variant="primary" icon={Plus} onClick={handleCreate}>
           Crear curso
-        </Button>
+        </AppButton>
       }
     >
       <PageHeader title="Cursos" subtitle={getSubtitle()} />
