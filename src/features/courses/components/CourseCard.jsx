@@ -2,9 +2,9 @@ import { Card, CardHeader, CardBody, CardActions } from '@progress/kendo-react-l
 import { Button } from '@progress/kendo-react-buttons';
 import { GraduationCap, FileText, CalendarDays, Pencil, Trash2 } from 'lucide-react';
 import { LevelBadge } from './LevelBadge';
-import { InfoItem } from '../shared/InfoItem';
-import { formatIsoDate } from '../../utils/formatDate';
-import '../../styles/CourseCard.css';
+import { InfoItem } from '../../../shared/components/InfoItem';
+import { formatIsoDate } from '../../../shared/utils/formatDate';
+import './CourseCard.css';
 
 // Componente que representa una tarjeta de curso
 export function CourseCard({ course, onEdit, onDelete }) {

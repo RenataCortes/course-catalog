@@ -5,11 +5,16 @@ import { DropDownList } from '@progress/kendo-react-dropdowns';
 import { DatePicker } from '@progress/kendo-react-dateinputs';
 import { Button } from '@progress/kendo-react-buttons';
 import { Save, X } from 'lucide-react';
-import { FormField } from '../shared/FormField';
-import { COURSE_LEVELS } from '../../utils/courseLevels';
-import { isoToDate, dateToIso } from '../../utils/formatDate';
-import { EMPTY_COURSE_FORM, TITLE_MAX_LENGTH, TEACHER_MAX_LENGTH, validateCourse, hasErrors } from '../../utils/courseValidation';
-import '../../styles/CourseFormDialog.css';
+import { FormField } from '../../../shared/components/FormField';
+import { COURSE_LEVELS } from '../utils/courseLevels';
+import { isoToDate, dateToIso } from '../../../shared/utils/formatDate';
+import { EMPTY_COURSE_FORM,
+    TITLE_MAX_LENGTH,
+    TEACHER_MAX_LENGTH,
+    validateCourse,
+    hasErrors }
+    from '../utils/courseValidation';
+import './CourseFormDialog.css';
 
 const NO_LEVEL = 'Sin nivel';
 

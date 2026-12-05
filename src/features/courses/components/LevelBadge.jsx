@@ -1,4 +1,4 @@
-import '../../styles/LevelBadge.css';
+import './LevelBadge.css';
 
 // Clases CSS para los diferentes niveles de cursos
 const LEVEL_CLASS_NAMES = {

@@ -3,9 +3,9 @@ import { DropDownList } from '@progress/kendo-react-dropdowns';
 import { DatePicker } from '@progress/kendo-react-dateinputs';
 import { Button } from '@progress/kendo-react-buttons';
 import { Search, X } from 'lucide-react';
-import { COURSE_LEVELS } from '../../utils/courseLevels';
-import { isoToDate, dateToIso } from '../../utils/formatDate';
-import '../../styles/CourseFilters.css';
+import { COURSE_LEVELS } from '../utils/courseLevels';
+import { isoToDate, dateToIso } from '../../../shared/utils/formatDate';
+import './CourseFilters.css';
 
 // Opción de la lista para "no filtrar por nivel"
 const ALL_LEVELS = 'Todos los niveles';

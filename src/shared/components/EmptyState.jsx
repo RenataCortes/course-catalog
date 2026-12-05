@@ -1,4 +1,4 @@
-import '../../styles/EmptyState.css';
+import './EmptyState.css';
 
 // Componente para mostrar un estado vacío
 export function EmptyState({ icon: Icon, title, description, action }) {

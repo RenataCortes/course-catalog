@@ -1,4 +1,4 @@
-import '../../styles/PageHeader.css';
+import './PageHeader.css';
 
 export function PageHeader({ title, subtitle, actions }) {
     return (

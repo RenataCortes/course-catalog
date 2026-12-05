@@ -1,6 +1,6 @@
 import { Header } from './Header';
 import { Footer } from './Footer';
-import '../../styles/MainLayout.css';
+import './MainLayout.css';
 
 export function MainLayout({ headerActions, children }) {
     return (

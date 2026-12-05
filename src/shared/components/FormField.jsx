@@ -1,4 +1,4 @@
-import '../../styles/FormField.css';
+import './FormField.css';
 
 // Componente que representa un campo de formulario
 export function FormField({ label, htmlFor, required, hint, error, children }) {

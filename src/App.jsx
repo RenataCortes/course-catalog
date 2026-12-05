@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { Button } from '@progress/kendo-react-buttons';
 import { Plus, SearchX, BookOpen, X } from 'lucide-react';
-import { useCourses } from './hooks/useCourses';
-import { MainLayout } from './components/layout/MainLayout';
-import { PageHeader } from './components/shared/PageHeader';
-import { EmptyState } from './components/shared/EmptyState';
-import { ConfirmDialog } from './components/shared/ConfirmDialog';
-import { CourseFilters } from './components/courses/CourseFilters';
-import { CourseList } from './components/courses/CourseList';
-import { CourseFormDialog } from './components/courses/CourseFormDialog';
-import { EMPTY_FILTERS, filterCourses, hasActiveFilters } from './utils/courseFilters';
+import { useCourses } from './features/courses/hooks/useCourses';
+import { MainLayout } from './shared/layout/MainLayout';
+import { PageHeader } from './shared/components/PageHeader';
+import { EmptyState } from './shared/components/EmptyState';
+import { ConfirmDialog } from './shared/components/ConfirmDialog';
+import { CourseFilters } from './features/courses/components/CourseFilters';
+import { CourseList } from './features/courses/components/CourseList';
+import { CourseFormDialog } from './features/courses/components/CourseFormDialog';
+import { EMPTY_FILTERS, filterCourses, hasActiveFilters } from './features/courses/utils/courseFilters';
 
 export default function App() {
   const { courses, isLoading, addCourse, updateCourse, deleteCourse } = useCourses();

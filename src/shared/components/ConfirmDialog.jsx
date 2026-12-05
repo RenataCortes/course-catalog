@@ -1,7 +1,7 @@
 import { Dialog, DialogActionsBar } from '@progress/kendo-react-dialogs';
 import { Button } from '@progress/kendo-react-buttons';
 import { TriangleAlert, Trash2 } from 'lucide-react';
-import '../../styles/ConfirmDialog.css';
+import './ConfirmDialog.css';
 
 export function ConfirmDialog({
     title,

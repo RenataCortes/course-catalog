@@ -1,5 +1,5 @@
 import { CourseCard } from './CourseCard';
-import '../../styles/CourseList.css';
+import './CourseList.css';
 
 export function CourseList({ courses, onEdit, onDelete }) {
     return (

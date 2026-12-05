@@ -1,4 +1,4 @@
-import '../../styles/InfoItem.css';
+import './InfoItem.css';
 
 // Componente que muestra la información del curso
 export function InfoItem({ icon: Icon, label, value }) {
