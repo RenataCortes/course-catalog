@@ -1,4 +1,4 @@
-import { FilterChip } from '../../../shared/components/FilterChip';
+import { X } from 'lucide-react';
 import { formatIsoDate } from '../../../shared/utils/formatDate';
 import './ActiveFilters.css';
 
@@ -7,11 +7,7 @@ export function ActiveFilters({ filters, onRemove }) {
     const chips = [
         { field: 'title', label: 'Título', value: filters.title.trim() },
         { field: 'level', label: 'Nivel', value: filters.level },
-        {
-            field: 'startDate',
-            label: 'Fecha',
-            value: filters.startDate && formatIsoDate(filters.startDate),
-        },
+        { field: 'startDate', label: 'Fecha', value: formatIsoDate(filters.startDate) },
     ].filter((chip) => chip.value);
 
     if (chips.length === 0) {
@@ -23,12 +19,17 @@ export function ActiveFilters({ filters, onRemove }) {
             <span className="active-filters__label">Filtros activos:</span>
 
             {chips.map((chip) => (
-                <FilterChip
-                    key={chip.field}
-                    label={chip.label}
-                    value={chip.value}
-                    onRemove={() => onRemove(chip.field)}
-                />
+                <span key={chip.field} className="active-filters__chip">
+                    {chip.label}: <strong className="active-filters__value">{chip.value}</strong>
+                    <button
+                        type="button"
+                        className="active-filters__remove"
+                        aria-label={`Quitar filtro ${chip.label}`}
+                        onClick={() => onRemove(chip.field)}
+                    >
+                        <X size={14} aria-hidden="true" />
+                    </button>
+                </span>
             ))}
         </div>
     );
