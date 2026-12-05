@@ -10,6 +10,11 @@
     gap: 16px;
 }
 
+.course-form .k-textarea .k-input-inner {
+    height: 96px;
+    overflow-y: auto;
+}
+
 @media (max-width: 480px) {
     .course-form__row {
         grid-template-columns: 1fr;

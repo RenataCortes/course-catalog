@@ -1,22 +1,23 @@
 import { useState } from 'react';
-import { Dialog, DialogActionsBar } from '@progress/kendo-react-dialogs';
 import { TextBox, TextArea } from '@progress/kendo-react-inputs';
 import { DropDownList } from '@progress/kendo-react-dropdowns';
 import { DatePicker } from '@progress/kendo-react-dateinputs';
-import { Button } from '@progress/kendo-react-buttons';
 import { Save, X } from 'lucide-react';
+import { Modal } from '../../../shared/components/Modal';
+import { AppButton } from '../../../shared/components/AppButton';
 import { FormField } from '../../../shared/components/FormField';
 import { COURSE_LEVELS } from '../utils/courseLevels';
 import { isoToDate, dateToIso } from '../../../shared/utils/formatDate';
-import { EMPTY_COURSE_FORM,
+import {
+    EMPTY_COURSE_FORM,
     TITLE_MAX_LENGTH,
     TEACHER_MAX_LENGTH,
     validateCourse,
-    hasErrors }
-    from '../utils/courseValidation';
+    hasErrors,
+} from '../utils/courseValidation';
 import './CourseFormDialog.css';
 
-const NO_LEVEL = 'Sin nivel';
+const NO_LEVEL = 'Selecciona un nivel';
 
 export function CourseFormDialog({ course, onSave, onCancel }) {
     const isEditing = Boolean(course);
@@ -28,14 +29,13 @@ export function CourseFormDialog({ course, onSave, onCancel }) {
     const errors = validateCourse(values);
     const visibleErrors = showErrors ? errors : {};
 
-    // Cambia un solo campo y conserva los demás
     function updateField(field, value) {
         setValues({ ...values, [field]: value });
     }
 
     function handleSave() {
         if (hasErrors(errors)) {
-            setShowErrors(true); // muestra los errores y NO guarda
+            setShowErrors(true);
             return;
         }
 
@@ -48,10 +48,20 @@ export function CourseFormDialog({ course, onSave, onCancel }) {
     }
 
     return (
-        <Dialog
+        <Modal
             title={isEditing ? 'Editar curso' : 'Nuevo curso'}
             onClose={onCancel}
-            width="min(560px, calc(100vw - 32px))"
+            width={580}
+            footer={
+                <>
+                    <AppButton variant="primary" icon={Save} onClick={handleSave}>
+                        Guardar curso
+                    </AppButton>
+                    <AppButton variant="danger" icon={X} onClick={onCancel}>
+                        Cancelar
+                    </AppButton>
+                </>
+            }
         >
             <div className="course-form">
                 <FormField
@@ -93,17 +103,14 @@ export function CourseFormDialog({ course, onSave, onCancel }) {
                         id="course-description"
                         value={values.description}
                         rows={4}
-                        placeholder="¿De qué trata el curso?"
+                        resizable="none"
+                        placeholder="Describe de qué trata el curso, qué aprenderán y cómo se imparte..."
                         onChange={(event) => updateField('description', event.value)}
                     />
                 </FormField>
 
                 <div className="course-form__row">
-                    <FormField
-                        label="Nivel"
-                        htmlFor="course-level"
-                        error={visibleErrors.level}
-                    >
+                    <FormField label="Nivel" htmlFor="course-level" error={visibleErrors.level}>
                         <DropDownList
                             id="course-level"
                             data={COURSE_LEVELS}
@@ -133,18 +140,6 @@ export function CourseFormDialog({ course, onSave, onCancel }) {
                     </FormField>
                 </div>
             </div>
-
-            <DialogActionsBar layout="end">
-                <Button themeColor="error" onClick={onCancel}>
-                    <X size={16} aria-hidden="true" />
-                    Cancelar
-                </Button>
-
-                <Button themeColor="primary" onClick={handleSave}>
-                    <Save size={16} aria-hidden="true" />
-                    Guardar
-                </Button>
-            </DialogActionsBar>
-        </Dialog>
+        </Modal>
     );
 }
